@@ -1,120 +1,222 @@
 <!DOCTYPE html>
+<html lang="fr">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CV de Paolo USAÏ : profil, compétences, langues et loisirs.">
+    <title>CV de Paolo USAÏ</title>
     <style>
+        :root {
+            color-scheme: light;
+            --ink: #172b4d;
+            --muted: #526179;
+            --accent: #167d8d;
+            --surface: #ffffff;
+            --background: #f2f6f8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #ffffff;
-            color: black;
+            margin: 0;
+            background: var(--background);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
         }
-        h1 {
-            color: rgb(2, 2, 2);
-            text-align: center;
-            font-size: 50px;
-            font-family:"Courier New", Courier, monospace
+
+        main {
+            width: min(100% - 2rem, 960px);
+            margin: 3rem auto;
         }
-        a {
-            font-weight: bold;
+
+        .profile,
+        .card,
+        .contact {
+            background: var(--surface);
+            border: 1px solid #e1e8ed;
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgb(23 43 77 / 7%);
         }
-        p {
-            text-align: center;
-            font-family: "Courier New", Courier, monospace;
-            font-family: 20px;
-        }
-        .bloc {
+
+        .profile {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 2rem;
+            padding: 2.5rem;
+            border-top: 6px solid var(--accent);
         }
-        .texte {
-            flex-direction: column;
-            display: flex;
+
+        .profile img {
+            width: 168px;
+            height: 168px;
+            flex: 0 0 auto;
+            border-radius: 50%;
+            object-fit: cover;
         }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            margin-bottom: 0.35rem;
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.15;
+        }
+
         h2 {
-            font-size: 30px;
-            font-family: "Courier New", Courier, monospace;
-            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            font-size: 1.3rem;
         }
-        img {
-            border-radius: 10px;
+
+        .eyebrow {
+            margin-bottom: 0.35rem;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
         }
-        a {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 23.5px;
+
+        .profile p:last-child,
+        .card p:last-child {
+            margin-bottom: 0;
         }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            padding: 1.5rem;
+        }
+
+        .card ul {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+
+        .card li + li {
+            margin-top: 0.4rem;
+        }
+
         .contact {
-            background-color: #4da3ff;
-            padding: 40px;
-            margin-top: 50px;
+            margin-top: 1rem;
+            padding: 1.5rem;
             text-align: center;
-            border-radius: 13px;
         }
-        .merci {
-            background-color: #FFD6A5;
-            padding: 40px;
-            margin-top: 50px;
-            text-align: center;
-            border-radius: 20px;
+
+        .contact h2 {
+            margin-bottom: 0.5rem;
         }
-        .partbig {
-            background-color: #E8E3D9;
-            padding: 40px;
-            margin-top: 50px;
-            text-align: center;
-            border-radius: 13px;
+
+        .contact p {
+            margin-bottom: 0;
+        }
+
+        a {
+            color: var(--accent);
+            font-weight: 700;
+            text-underline-offset: 0.2em;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #f0ad4e;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                width: min(100% - 1rem, 960px);
+                margin: 0.5rem auto;
+            }
+
+            .profile {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.25rem;
+                padding: 1.5rem;
+            }
+
+            .profile img {
+                width: 132px;
+                height: 132px;
+            }
+
+            .sections {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div>
-        <div class="partbig">
-            <h1>Mon CV</h1>
-            <h2>Informations générales: </h2>
-            <div class="bloc">
-                <img src="USAÏ PAOLO.jpg" alt="Ma photo">
+    <main>
+        <section class="profile" aria-labelledby="profile-title">
+            <img src="photo.jpg" alt="Portrait de Paolo USAÏ" width="168" height="168">
+            <div>
+                <p class="eyebrow">Curriculum vitæ</p>
+                <h1 id="profile-title">Paolo USAÏ</h1>
+                <p class="muted">Élève en classe de 3e B au collège Saint-Adrien La Salle, site d’Ascq, depuis septembre 2023. Je recherche un stage et m’intéresse particulièrement à l’informatique, au développement et au hacking éthique.</p>
+                <p class="muted">J’habite à Chéreng (59152).</p>
+            </div>
+        </section>
 
-                <div class="texte">
-                    <p>Je m'appelle Paolo USAÏ, j'ai 93 ans, j'habite à Chéreng (59152) au 48 Rue du Bon Passage.</p>
-                    <p>Je suis actuellement au collège Saint Adrien La Salle site d'Ascq (03.20.84.31.15, ascq@saintadrien.com) depuis septembre 2023.</p>
-                    <p>Je suis en classe de 3ème B, ce qui explique ma démarche de recherche de stage.</p>
-                    <p>Je suis très intéressé par le domaine informatique, plus particulièrement par le développement informatique ou le hacking éthique.</p>
-                </div>
-            </div>
-            <div>
-                <h2>Qualités:</h2>
-                <p>Je suis à l'écoute.</p>
-                <p>Je suis patient.</p>
-                <p>Je suis respecteux.</p>
-                <p>Je suis sociable.</p>
-                <p>Je suis persévérant.</p>
-                <p>Je suis sensible.</p>
-                <p>Je suis curieux.</p>
-            </div>
-            <div>
-                <h2>Compétences:</h2>
-                <p>Je sais faire preuve d'esprit d'équipe.</p>
-                <p>Je suis sportif.</p>
-                <p>Je suis responsable.</p>
-                <p>Je suis organisé.</p>
-            </div>
-            <div>
-                <h2>Langues étudiées:</h2>
-                <p>J'étudie l'anglais depuis la 6ème et fais partie de l'option LCE depuis la 4ème.</p>
-                <p>J'étudie aussi l'espagnol, j'ai notamment fait un échange Erasmus+ avec le collège Compañia de Maria à Almérie en Espagne.</p>
-            </div>
-            <div>
-                <h2>Loisirs:</h2>
-                <p>J'aime lire, j'y passe environ 6 heures par semaine.</p>
-                <p>J'aime apprendre le hacking éthique, j'en fais environ 2 heures par semaine.</p>
-                <p>J'apprends aussi le codage, je n'en fais plus beaucoup, ce site est fait à base de connaisances étudiées quand j'étais plus jeune.</p>
-                <p>Je fais du triathlon 8 heures par semaine.</p>
-                <p>J'aime jouer à la console, j'en fait environ 3 heures par semaine.</p>
-                <p>J'aime passer du temps sur Internet pour faire des recherches ou autre, j'y passe environ 4 heures par semaine.</p>
-            </div>
-            <div class="merci">
-                <h2>Merci d'avoir lu ce CV et merci d'avance pour votre réponse !</h2>
-            </div>
+        <div class="sections">
+            <section class="card" aria-labelledby="qualities-title">
+                <h2 id="qualities-title">Qualités</h2>
+                <ul>
+                    <li>À l’écoute et patient</li>
+                    <li>Respectueux et sociable</li>
+                    <li>Persévérant et curieux</li>
+                    <li>Sensible</li>
+                </ul>
+            </section>
+
+            <section class="card" aria-labelledby="skills-title">
+                <h2 id="skills-title">Compétences</h2>
+                <ul>
+                    <li>Esprit d’équipe</li>
+                    <li>Sens des responsabilités</li>
+                    <li>Organisation</li>
+                    <li>Pratique sportive</li>
+                </ul>
+            </section>
+
+            <section class="card" aria-labelledby="languages-title">
+                <h2 id="languages-title">Langues</h2>
+                <p>J’étudie l’anglais depuis la 6e et suis l’option LCE depuis la 4e.</p>
+                <p>J’étudie également l’espagnol. J’ai notamment participé à un échange Erasmus+ avec le collège Compañía de María à Almería, en Espagne.</p>
+            </section>
+
+            <section class="card" aria-labelledby="interests-title">
+                <h2 id="interests-title">Loisirs et centres d’intérêt</h2>
+                <ul>
+                    <li>Lecture — environ 6 heures par semaine</li>
+                    <li>Triathlon — environ 8 heures par semaine</li>
+                    <li>Jeux vidéo — environ 3 heures par semaine</li>
+                    <li>Informatique, codage et hacking éthique</li>
+                    <li>Recherche et découverte sur Internet</li>
+                </ul>
+            </section>
         </div>
-        <div class="contact">
-            <a>Me contacter:</a><a style="font-weight: bold;"> Paolo.usai@saintadrien.com & +33 6 25 14 87 58</a>
-        </div>
-    </div>
+
+        <footer class="contact">
+            <h2>Me contacter</h2>
+            <p><a href="mailto:Paolo.usai@saintadrien.com">Paolo.usai@saintadrien.com</a> · <a href="tel:+33625148758">+33 6 25 14 87 58</a></p>
+        </footer>
+    </main>
 </body>
+</html>
